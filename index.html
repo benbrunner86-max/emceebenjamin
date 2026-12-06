@@ -176,6 +176,7 @@ header.open .menu-btn .x{display:block}
 .promos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 @media (max-width:1000px){.promos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.promos{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1001px){.promos.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.promos.five .art.tile .t{font-size:clamp(16px,1.35vw,19px)}}
 .promos.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:40px}
 @media (max-width:860px){.promos.three{grid-template-columns:minmax(0,1fr)}}
 .art.tile{display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff}
@@ -189,6 +190,7 @@ header.open .menu-btn .x{display:block}
 .promo .art.blue{background:linear-gradient(135deg,var(--blue),#0B5E8C)}
 .promo .art.navy{background:linear-gradient(135deg,#24405E,var(--navy))}
 .promo .art.gold{background:linear-gradient(135deg,#E9A21B,#B4610B)}
+.promo .art.green{background:linear-gradient(135deg,#1E8C5A,#0D4A32)}
 .promo{display:flex;flex-direction:column;gap:12px;min-width:0}
 .promo .art{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--navy);transition:transform .2s ease,box-shadow .2s ease}
 .promo:hover .art{transform:translateY(-3px);box-shadow:0 12px 24px rgba(16,32,48,.16)}
@@ -379,7 +381,7 @@ header .logo,footer .logo{flex-direction:row;align-items:center;gap:12px}
           <b>Hear my voiceover demo reels on SoundCloud</b>
         </a>
       </div>
-      <div class="promos">
+      <div class="promos five">
         <a class="promo" href="https://www.youtube.com/playlist?list=PLPmaF1XW-x90aG-5e1J8K2cJqSxAsOQy8" target="_blank" rel="noopener">
           <div class="art tile red"><span class="t"><small>YouTube playlist</small>Red carpet at 2026 <span style="text-transform:none">TiS</span> Lip Sync Battle</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           <span class="lbl">Red carpet host</span>
@@ -399,6 +401,11 @@ header .logo,footer .logo{flex-direction:row;align-items:center;gap:12px}
           <div class="art tile gold"><span class="t"><small>YouTube playlist</small>QAC Chorale Concert &ldquo;Just Singin'&rdquo; 2026</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           <span class="lbl">Emcee</span>
           <b>Queen Anne's Chorale's Just Singin' 2026</b>
+        </a>
+        <a class="promo" href="https://www.youtube.com/playlist?list=PLCoi_L4m-6_o" target="_blank" rel="noopener">
+          <div class="art tile green"><span class="t"><small>YouTube playlist</small>QAC Chorale &ldquo;Cool Yule&rdquo; Christmas 2026</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          <span class="lbl">Holiday concert</span>
+          <b>Queen Anne's County Chorale's Cool Yule Christmas Concert 2026</b>
         </a>
       </div>
     </div>
