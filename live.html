@@ -229,6 +229,13 @@ header .logo,footer .logo{flex-direction:row;align-items:center;gap:12px}
       <div class="feed-box" id="feed-box"></div>
       <p class="player-status" id="player-status" aria-live="polite"></p>
       <div class="schedule">
+        <h2 id="stream-title">Live Streams</h2>
+        <p class="tz">Every week, Eastern Time</p>
+        <ul aria-labelledby="stream-title">
+          <li data-day="1"><span><span class="day">Mondays</span><small><img class="ldt" src="images/trivia-w-emcee-benjammin.jpg" alt="Trivia W/Emcee Benjammin" width="48" height="27">Trivia W/Emcee Benjammin</small><a class="addr" href="https://www.youtube.com/@EmceeBenJammin/live" target="_blank" rel="noopener" aria-label="Watch Trivia W/Emcee Benjammin on YouTube">youtube.com/@EmceeBenJammin <span class="dir">Watch&nbsp;&rarr;</span></a></span><b>11:30 pm</b></li>
+        </ul>
+      </div>
+      <div class="schedule">
         <h2 id="sched-title">Live In-Person Games</h2>
         <p class="tz">Every week, Eastern Time</p>
         <ul aria-labelledby="sched-title">
@@ -363,7 +370,9 @@ header .logo,footer .logo{flex-direction:row;align-items:center;gap:12px}
       p = new YT.Player(f, { events: {
         onReady: function(e){ setTimeout(function(){
           var v = {}; try { v = e.target.getVideoData() || {}; } catch (x) {}
-          finish(!!(v.video_id && v.video_id !== 'live_stream' && v.isPlayable !== false && !v.errorCode));
+          var found = !!(v.video_id && v.video_id !== 'live_stream' && v.isPlayable !== false && !v.errorCode);
+          // A scheduled (upcoming) stream also loads here, so only treat it as live when YouTube says it is live right now.
+          finish(found && v.isLive === true);
         }, 1500); },
         onError: function(){ finish(false); }
       } });
@@ -393,8 +402,7 @@ header .logo,footer .logo{flex-direction:row;align-items:center;gap:12px}
     try {
       var d = new Date().toLocaleDateString('en-US', {weekday: 'short', timeZone: 'America/New_York'});
       var n = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(d);
-      var li = document.querySelector('.schedule li[data-day="' + n + '"]');
-      if (li) { li.classList.add('today'); var t = document.createElement('em'); t.className = 'now'; t.style.fontStyle = 'normal'; t.textContent = 'Today'; li.querySelector('.day').appendChild(t); }
+      document.querySelectorAll('.schedule li[data-day="' + n + '"]').forEach(function(li){ li.classList.add('today'); var t = document.createElement('em'); t.className = 'now'; t.style.fontStyle = 'normal'; t.textContent = 'Today'; li.querySelector('.day').appendChild(t); });
     } catch (e) {}
   })();
 </script>
